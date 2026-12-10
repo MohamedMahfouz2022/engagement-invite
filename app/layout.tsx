@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "دعوة خطوبة محمد وهاجر",
-  description: "دعوة رسمية لحضور حفل خطوبة محمد وهاجر - الجمعة 17 يوليو 2026 - Metro Cafe",
+  title: "دعوة | منصة دعوات مناسبات",
+  description: "دعوات مناسبات إلكترونية أنيقة بتصاميم متنوعة وروابط خاصة سهلة المشاركة.",
   openGraph: {
-    title: "دعوة خطوبة محمد وهاجر",
-    description: "دعوة رسمية لحضور حفل خطوبة محمد وهاجر",
+    title: "دعوة | منصة دعوات مناسبات",
+    description: "دعوات مناسبات إلكترونية أنيقة بتصاميم متنوعة وروابط خاصة سهلة المشاركة.",
     type: "website",
   },
 };
