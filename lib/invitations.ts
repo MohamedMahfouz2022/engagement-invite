@@ -40,6 +40,16 @@ export const THEMES: Theme[] = [
   },
 ];
 
+/** Whether a stored theme id is one the app still ships. */
+export function hasTheme(id: number) {
+  return THEMES.some((theme) => theme.id === id);
+}
+
+/** Display name for a stored theme id, honest about ids that no longer exist. */
+export function getThemeName(id: number) {
+  return THEMES.find((theme) => theme.id === id)?.name ?? "تصميم غير متاح";
+}
+
 export function getTheme(id: number) {
   return THEMES.find((theme) => theme.id === id) ?? THEMES.find((theme) => theme.id === DEFAULT_THEME_ID) ?? THEMES[0];
 }
