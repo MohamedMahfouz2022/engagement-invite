@@ -177,28 +177,29 @@
   align-items: stretch;
   justify-content: center;
   gap: 0;
-  width: 56cqw;
+  width: 100%;
   margin-left: auto;
   margin-right: auto;
 }
 .fb-cell {
-  flex: 1 1 0;
+  flex: 0 1 auto;
   min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
   gap: 0.741cqw;
-  padding: 0 1.852cqw;
+  padding: 0 1.6cqw;
 }
 .fb-cell small {
   font-size: 1.55cqw;
   letter-spacing: 0.07cqw;
   color: #7a5c1c;
 }
-.fb-cell:last-of-type { flex: 1.3 1 0; }
+
 .fb-cell strong {
   font-size: 2.1cqw;
+  white-space: nowrap;
   font-weight: 700;
   line-height: 1.45;
   color: #26231d;
