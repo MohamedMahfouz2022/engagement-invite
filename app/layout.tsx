@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { siteOrigin } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteOrigin()),
   title: "دعوة | منصة دعوات مناسبات",
   description: "دعوات مناسبات إلكترونية أنيقة بتصاميم متنوعة وروابط خاصة سهلة المشاركة.",
   openGraph: {

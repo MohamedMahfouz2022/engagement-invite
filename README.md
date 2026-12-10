@@ -35,7 +35,7 @@ cp .env.example .env.local
 
 ## إعداد Vercel
 
-تكامل Supabase الظاهر على مشروع Vercel يزامن تلقائيًا متغيرات URL والمفتاح العام. تأكد من تفعيلها لبيئة Preview/Production ثم أعد النشر؛ لا تحتاج لإضافة قاعدة بيانات ثانية. اضبط فقط `NEXT_PUBLIC_SITE_URL` على النطاق الأساسي (مثل `https://your-domain.com`) لضمان ظهور روابط المشاركة الصحيحة؛ إذا تُرك فارغًا يستخدم النظام `VERCEL_URL` في معاينات Vercel. راجع [متغيرات تكامل Supabase على Vercel](https://supabase.com/docs/guides/integrations/vercel-marketplace).
+تكامل Supabase الظاهر على مشروع Vercel يزامن تلقائيًا متغيرات URL والمفتاح العام. تأكد من تفعيلها لبيئة Preview/Production ثم أعد النشر؛ لا تحتاج لإضافة قاعدة بيانات ثانية. اضبط فقط `NEXT_PUBLIC_SITE_URL` على النطاق الأساسي (مثل `https://your-domain.com`) لضمان ظهور روابط المشاركة الصحيحة؛ إذا تُرك فارغًا يستخدم النظام نطاق الإنتاج `VERCEL_PROJECT_PRODUCTION_URL` تلقائيًا، وأخيرًا `localhost` للتطوير المحلي. راجع [متغيرات تكامل Supabase على Vercel](https://supabase.com/docs/guides/integrations/vercel-marketplace).
 
 ## دورة حياة الدعوة
 
