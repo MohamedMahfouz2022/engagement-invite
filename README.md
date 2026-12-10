@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## منصة دعوات مناسبات
 
-## Getting Started
+منصة يديرها مالك واحد: ينشئ الدعوة نيابةً عن العميل، يختار تصميمًا، ينشر رابطًا عامًا لمشاهدته ومشاركته، ثم يؤرشف الدعوة عند انتهاء المناسبة. لا توجد حسابات للعملاء ولا نموذج تأكيد حضور.
 
-First, run the development server:
+## التقنية والصفحات
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Next.js 16 وReact 19.
+- Supabase Auth لحساب المدير فقط، وSupabase Postgres لتخزين الدعوات.
+- عشرة تصاميم أولية قابلة للإضافة لاحقًا.
+- `/admin` لوحة خاصة، و`/i/{slug}` صفحة عامة للدعوة المنشورة.
+
+## إعداد قاعدة البيانات
+
+1. أنشئ مشروعًا في Supabase.
+2. نفّذ `supabase/migrations/202612100001_create_invitations.sql` في SQL Editor.
+3. أنشئ حسابًا واحدًا للمدير في Supabase Authentication، وعطّل التسجيل العام.
+4. في SQL Editor، عيّن دور الإدارة لحسابك مع استبدال البريد:
+
+```sql
+update auth.users
+set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+where email = 'YOUR_ADMIN_EMAIL';
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+سجّل الخروج ثم الدخول مجددًا بعد تغيير الدور. سياسات قاعدة البيانات تتحقق من `app_metadata.role=admin`؛ لا تضع مفتاح `service_role` في واجهة العميل أو متغيرات `NEXT_PUBLIC_`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## تشغيل محلي
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm ci
+cp .env.example .env.local
+```
 
-## Learn More
+ضع عنوان Supabase ومفتاح `anon` أو `publishable` في `.env.local`، ثم شغّل `npm run dev` وافتح `/admin/login`.
 
-To learn more about Next.js, take a look at the following resources:
+## إعداد Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+أضف `NEXT_PUBLIC_SUPABASE_URL` و`NEXT_PUBLIC_SUPABASE_ANON_KEY` إلى Environment Variables في Vercel، ثم أعد النشر. اضبط `NEXT_PUBLIC_SITE_URL` على نطاق الموقع الأساسي (مثل `https://your-domain.com`) لضمان ظهور روابط مشاركة صحيحة في اللوحة. إذا تُرك فارغًا، يستخدم النظام `VERCEL_URL` في معاينات Vercel.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## دورة حياة الدعوة
 
-## Deploy on Vercel
+- احفظ الدعوة كمسودة، ثم انشرها من لوحة الإدارة.
+- رابط المشاركة يظهر كاملًا في لوحة الإدارة مع زر لنسخه: `https://YOUR_DOMAIN/i/{slug}`.
+- الأرشفة توقف الصفحة العامة مع الاحتفاظ ببياناتها في اللوحة؛ ويمكن استعادتها كمسودة.
+- انتهاء الموعد يظهر كتذكير في اللوحة، والأرشفة يدوية حتى تختار أنت متى تتوقف الدعوة عن العرض.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> الإصدار الحالي لا يتضمن دفعًا إلكترونيًا أو رفع صور أو تأكيد حضور. يمكن إضافة الدفع وإدارة الصور بعد تثبيت دورة إنشاء الدعوة ونشرها.
