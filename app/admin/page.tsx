@@ -4,10 +4,11 @@ import { THEMES, getThemeName } from "@/lib/invitations";
 import { changeInvitationStatus, logoutAction } from "@/app/admin/actions";
 import CopyLinkButton from "@/app/admin/copy-link-button";
 import { invitationUrl } from "@/lib/site";
+import { INVITATION_TIME_ZONE } from "@/lib/time";
 
 export const dynamic = "force-dynamic";
 const statusLabels = { draft: "مسودة", published: "منشورة", archived: "مؤرشفة" };
-const dateFormat = new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "short" });
+const dateFormat = new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "short", timeZone: INVITATION_TIME_ZONE });
 
 export default async function AdminDashboard() {
   const { supabase, user } = await requireAdmin();

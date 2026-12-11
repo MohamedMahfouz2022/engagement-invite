@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getTheme } from "@/lib/invitations";
+import { INVITATION_TIME_ZONE } from "@/lib/time";
 import FloralLetterpress from "@/components/designs/FloralLetterpress";
 import FloralClassic from "@/components/designs/FloralClassic";
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const invite = await getInvitation(slug);
   if (!invite) return { title: "الدعوة غير متاحة" };
-  return { title: `دعوة ${invite.groom_name} و${invite.bride_name}`, description: invite.message || `يسعدنا دعوتكم لمشاركة ${invite.groom_name} و${invite.bride_name} فرحتهما`, openGraph: { title: `دعوة ${invite.groom_name} و${invite.bride_name}`, description: `${invite.venue} · ${new Date(invite.event_date).toLocaleDateString("ar-EG")}`, type: "website" } };
+  return { title: `دعوة ${invite.groom_name} و${invite.bride_name}`, description: invite.message || `يسعدنا دعوتكم لمشاركة ${invite.groom_name} و${invite.bride_name} فرحتهما`, openGraph: { title: `دعوة ${invite.groom_name} و${invite.bride_name}`, description: `${invite.venue} · ${new Date(invite.event_date).toLocaleDateString("ar-EG", { timeZone: INVITATION_TIME_ZONE })}`, type: "website" } };
 }
 export default async function PublicInvitation({ params }: Props) {
   const { slug } = await params;
@@ -24,8 +25,8 @@ export default async function PublicInvitation({ params }: Props) {
   if (!invite) notFound();
   const theme = getTheme(invite.theme_id);
   const date = new Date(invite.event_date);
-  const dateText = new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Cairo" }).format(date).replace(/،\s*/, " ");
-  const timeText = new Intl.DateTimeFormat("ar-EG", { hour: "numeric", minute: "2-digit", timeZone: "Africa/Cairo" }).format(date);
+  const dateText = new Intl.DateTimeFormat("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: INVITATION_TIME_ZONE }).format(date).replace(/،\s*/, " ");
+  const timeText = new Intl.DateTimeFormat("ar-EG", { hour: "numeric", minute: "2-digit", timeZone: INVITATION_TIME_ZONE }).format(date);
   const link = typeof invite.map_url === "string" && /^https?:\/\//i.test(invite.map_url) ? invite.map_url : null;
   const card = {
     groom: invite.groom_name,

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin";
 import { createClient } from "@/lib/supabase/server";
 import { DEFAULT_THEME_ID, MAX_THEME_ID, MIN_THEME_ID, createSlug } from "@/lib/invitations";
+import { wallClockToInstant } from "@/lib/time";
 
 export async function loginAction(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim();
@@ -33,8 +34,9 @@ export async function saveInvitation(formData: FormData) {
   const venue = String(formData.get("venue") ?? "").trim();
   const themeId = Number(formData.get("theme_id") ?? DEFAULT_THEME_ID);
   const slugRaw = String(formData.get("slug") ?? "").trim().toLowerCase();
-  const parsedDate = new Date(eventDate);
-  if (!groom || !bride || !eventDate || Number.isNaN(parsedDate.getTime()) || !venue || !Number.isInteger(themeId) || themeId < MIN_THEME_ID || themeId > MAX_THEME_ID) redirect("/admin/new?error=missing");
+  // The form sends Cairo wall time; store the instant it names.
+  const parsedDate = wallClockToInstant(eventDate);
+  if (!groom || !bride || !eventDate || !parsedDate || !venue || !Number.isInteger(themeId) || themeId < MIN_THEME_ID || themeId > MAX_THEME_ID) redirect("/admin/new?error=missing");
   const slug = slugRaw || createSlug();
   if (!/^[a-z0-9-]{3,60}$/.test(slug)) redirect("/admin/new?error=slug");
   const payload = {
